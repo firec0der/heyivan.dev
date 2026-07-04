@@ -19,7 +19,7 @@ const nextConfig = {
       return [
         { source: '/', destination: '/en', permanent: false },
         {
-          source: '/:path((?!en|uk|_next|favicon).*)',
+          source: '/:path((?!en|uk|_next|favicon)[^.]+)',
           destination: '/en/:path',
           permanent: false
         }

@@ -3,6 +3,7 @@
 import { useLocale } from 'next-intl';
 import { useState } from 'react';
 
+import { FireIcon } from '@/components/FireIcon/FireIcon';
 import { IconButton } from '@/components/IconButton';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { MobileMenuOverlay } from '@/components/MobileMenuOverlay';
@@ -25,7 +26,8 @@ export const Nav = ({ wordmark, className }: Props) => {
   return (
     <header className={cn('border-border border-b', className)}>
       <div className="px-lg py-md md:px-4xl mx-auto flex w-full max-w-[1440px] items-center justify-between">
-        <Link href="/" className="text-fg text-[16px] font-medium">
+        <Link href="/" className="text-fg flex items-center gap-[6px] text-[16px] font-medium">
+          <FireIcon />
           {wordmark}
         </Link>
 
