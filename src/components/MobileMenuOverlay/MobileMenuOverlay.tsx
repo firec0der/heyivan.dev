@@ -3,6 +3,7 @@
 import { useLocale } from 'next-intl';
 import { useEffect } from 'react';
 
+import { FireIcon } from '@/components/FireIcon/FireIcon';
 import { IconButton } from '@/components/IconButton';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import { isActiveRoute, NAV_LINKS } from '@/components/Nav/links';
@@ -50,7 +51,10 @@ export const MobileMenuOverlay = ({ open, onClose, wordmark }: Props) => {
       className="bg-canvas px-lg pt-lg fixed inset-0 z-40 flex flex-col"
     >
       <div className="flex items-center justify-between">
-        <span className="text-fg text-[16px] font-medium">{wordmark}</span>
+        <span className="text-fg flex items-center gap-[6px] text-[16px] font-medium">
+          <FireIcon />
+          {wordmark}
+        </span>
         <IconButton onClick={onClose} aria-label={t.menu.close}>
           ×
         </IconButton>
