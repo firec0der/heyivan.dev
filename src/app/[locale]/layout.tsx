@@ -25,6 +25,13 @@ export const metadata: Metadata = {
     template: '%s · Ivan Stetsenko'
   },
   description: 'Personal site of Ivan Stetsenko — software engineer.',
+  icons: {
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' }
+    ],
+    apple: '/apple-touch-icon.png'
+  },
   openGraph: {
     type: 'website',
     siteName: 'Ivan Stetsenko'
