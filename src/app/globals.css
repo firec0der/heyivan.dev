@@ -123,7 +123,7 @@ body {
 .scroll-root {
   overflow-y: auto;
   scrollbar-gutter: stable;
-  scrollbar-color: var(--muted) transparent;
+  scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent;
   scrollbar-width: thin;
 }
 
@@ -143,14 +143,12 @@ body {
 }
 
 *::-webkit-scrollbar-thumb {
-  background-color: var(--muted);
-  opacity: 0.55;
+  background-color: color-mix(in srgb, var(--muted) 55%, transparent);
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background-color: var(--fg);
-  opacity: 0.85;
+  background-color: color-mix(in srgb, var(--fg) 85%, transparent);
 }
 
 *:focus-visible {
