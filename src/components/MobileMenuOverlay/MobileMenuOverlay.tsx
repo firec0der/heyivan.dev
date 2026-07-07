@@ -32,12 +32,13 @@ export const MobileMenuOverlay = ({ open, onClose, wordmark }: Props) => {
 
     document.addEventListener('keydown', onKey);
 
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const scrollRoot = document.querySelector<HTMLElement>('.scroll-root');
+    const prevOverflow = scrollRoot?.style.overflow ?? '';
+    if (scrollRoot) scrollRoot.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
+      if (scrollRoot) scrollRoot.style.overflow = prevOverflow;
     };
   }, [open, onClose]);
 

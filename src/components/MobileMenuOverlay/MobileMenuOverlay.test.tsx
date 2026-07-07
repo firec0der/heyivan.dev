@@ -27,12 +27,16 @@ vi.mock('next-intl', () => ({
 }));
 
 describe('MobileMenuOverlay', () => {
+  let scrollRoot: HTMLDivElement;
+
   beforeEach(() => {
-    document.body.style.overflow = '';
+    scrollRoot = document.createElement('div');
+    scrollRoot.className = 'scroll-root';
+    document.body.appendChild(scrollRoot);
   });
 
   afterEach(() => {
-    document.body.style.overflow = '';
+    scrollRoot.remove();
   });
 
   it('renders nothing when open is false', () => {
@@ -53,14 +57,14 @@ describe('MobileMenuOverlay', () => {
     }
   });
 
-  it('locks body scroll while open and restores on close', () => {
+  it('locks scroll-root scroll while open and restores on close', () => {
     const onClose = vi.fn();
     const { rerender } = render(
       <MobileMenuOverlay open={true} onClose={onClose} wordmark="ivan." />
     );
-    expect(document.body.style.overflow).toBe('hidden');
+    expect(scrollRoot.style.overflow).toBe('hidden');
     rerender(<MobileMenuOverlay open={false} onClose={onClose} wordmark="ivan." />);
-    expect(document.body.style.overflow).toBe('');
+    expect(scrollRoot.style.overflow).toBe('');
   });
 
   it('calls onClose when Escape is pressed', () => {

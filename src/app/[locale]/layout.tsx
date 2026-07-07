@@ -56,15 +56,17 @@ const LocaleLayout = async ({
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
-      <body className="flex min-h-dvh flex-col" suppressHydrationWarning>
-        <NextIntlClientProvider>
-          <SkipLink />
-          <Nav wordmark={site.wordmark} />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <Footer socialLinks={site.social} />
-        </NextIntlClientProvider>
+      <body className="h-dvh overflow-hidden" suppressHydrationWarning>
+        <div className="scroll-root flex h-dvh flex-col">
+          <NextIntlClientProvider>
+            <SkipLink />
+            <Nav wordmark={site.wordmark} />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <Footer socialLinks={site.social} />
+          </NextIntlClientProvider>
+        </div>
         {process.env.NEXT_PUBLIC_CF_ANALYTICS_TOKEN && (
           <Script
             src="https://static.cloudflareinsights.com/beacon.min.js"
