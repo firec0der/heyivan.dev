@@ -17,19 +17,19 @@ describe('ThemeToggle', () => {
     localStorage.clear();
   });
 
-  it('shows the "Switch to dark mode" label and moon glyph when light', () => {
+  it('shows the "Switch to dark mode" label and moon icon when light', () => {
     render(<ThemeToggle />);
     const button = screen.getByRole('button', { name: 'Switch to dark mode' });
     expect(button).toBeDefined();
-    expect(button.textContent).toContain('☽');
+    expect(button.querySelector('svg path[d^="M20.354"]')).not.toBeNull();
   });
 
-  it('shows the "Switch to light mode" label and sun glyph when dark', () => {
+  it('shows the "Switch to light mode" label and sun icon when dark', () => {
     document.documentElement.setAttribute('data-theme', 'dark');
     render(<ThemeToggle />);
     const button = screen.getByRole('button', { name: 'Switch to light mode' });
     expect(button).toBeDefined();
-    expect(button.textContent).toContain('☼');
+    expect(button.querySelector('svg circle')).not.toBeNull();
   });
 
   it('toggles data-theme on click', () => {
